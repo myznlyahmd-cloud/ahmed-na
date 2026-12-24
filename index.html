@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="أحمد نصر" />
+  <title>سورة يوسف — الشيخ أحمد نصر عبدالرازق</title>
+  <link
+    id="manifest-link"
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%86%D8%B5%D8%B1%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%A7%D8%B2%D9%82%22%2C%22short_name%22%3A%22%D8%A3%D8%AD%D9%85%D8%AF%20%D9%86%D8%B5%D8%B1%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0b0c%22%2C%22theme_color%22%3A%22%230b0b0c%22%7D"
+  />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --card: #141417;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5f3ee;
+      --muted: #a6a195;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    .player {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 24px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .reciter {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 10px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 24px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .skip-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .play-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gold);
+      color: #0b0b0c;
+      font-size: 26px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28);
+    }
+
+    .status {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .fallback-link {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="player">
+    <div class="badge">
+      <span class="dot"></span>
+      تلاوة مباشرة
+    </div>
+    <h1>سورة يوسف</h1>
+    <p class="reciter">الشيخ أحمد نصر عبدالرازق</p>
+
+    <div class="progress-wrap">
+      <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="شريط التقدم" />
+    </div>
+    <div class="times">
+      <span id="current">00:00</span>
+      <span id="duration">00:00</span>
+    </div>
+
+    <div class="controls">
+      <button class="skip-btn" id="back" type="button" aria-label="رجوع 15 ثانية">-15s</button>
+      <button class="play-btn" id="play" type="button" aria-label="تشغيل أو إيقاف">▶</button>
+      <button class="skip-btn" id="fwd" type="button" aria-label="تقديم 15 ثانية">+15s</button>
+    </div>
+
+    <div class="status" id="status">جاهز للتشغيل</div>
+    <a
+      class="fallback-link"
+      href="https://github.com/myznlyahmd-cloud/ahmed-na/releases/download/V1.0/12-._.1447._._.Surah.Yusuf.mp3"
+      target="_blank"
+      rel="noopener noreferrer"
+    >فتح ملف MP3 مباشرة</a>
+  </main>
+
+  <audio id="audio" preload="metadata" playsinline>
+    <source src="https://github.com/myznlyahmd-cloud/ahmed-na/releases/download/V1.0/12-._.1447._._.Surah.Yusuf.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("play");
+    const backBtn = document.getElementById("back");
+    const fwdBtn = document.getElementById("fwd");
+    const seek = document.getElementById("seek");
+    const currentEl = document.getElementById("current");
+    const durationEl = document.getElementById("duration");
+    const statusEl = document.getElementById("status");
+
+    function fmt(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.floor(sec % 60);
+      const pad = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function setupMediaSession() {
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: "سورة يوسف",
+          artist: "الشيخ أحمد نصر عبدالرازق",
+          album: "تلاوات رمضانية"
+        });
+        navigator.mediaSession.setActionHandler("play", () => audio.play());
+        navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+        navigator.mediaSession.setActionHandler("seekbackward", () => {
+          audio.currentTime = Math.max(0, audio.currentTime - 15);
+        });
+        navigator.mediaSession.setActionHandler("seekforward", () => {
+          audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+        });
+      }
+    }
+
+    playBtn.addEventListener("click", async () => {
+      try {
+        if (audio.paused) {
+          statusEl.textContent = "جاري التحميل...";
+          await audio.play();
+          setupMediaSession();
+        } else {
+          audio.pause();
+        }
+      } catch {
+        statusEl.textContent = "تعذّر التشغيل، تحقق من الاتصال أو افتح الرابط المباشر";
+      }
+    });
+
+    backBtn.addEventListener("click", () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 15);
+    });
+
+    fwdBtn.addEventListener("click", () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      durationEl.textContent = fmt(audio.duration);
+      seek.max = audio.duration || 100;
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      currentEl.textContent = fmt(audio.currentTime);
+      if (audio.duration) seek.value = audio.currentTime;
+    });
+
+    seek.addEventListener("input", () => {
+      audio.currentTime = Number(seek.value);
+    });
+
+    audio.addEventListener("play", () => {
+      playBtn.textContent = "❚❚";
+      statusEl.textContent = "يعمل في الخلفية";
+    });
+
+    audio.addEventListener("pause", () => {
+      playBtn.textContent = "▶";
+      statusEl.textContent = "متوقف مؤقتًا";
+    });
+
+    audio.addEventListener("error", () => {
+      statusEl.textContent = "تعذّر تحميل الملف الصوتي من المصدر";
+    });
+  </script>
+</body>
+</html>
